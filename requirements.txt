@@ -1,0 +1,7 @@
+feedparser
+pyyaml
+requests
+python-dateutil
+jinja2
+openai
+python-dotenv

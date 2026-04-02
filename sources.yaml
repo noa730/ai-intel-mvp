@@ -1,0 +1,325 @@
+# 数据源定义 — v0.3 多主题周刊
+
+timezone: Asia/Shanghai
+language: zh
+max_items_per_source: 30
+
+# ============================================================
+# 主题板块定义
+# ============================================================
+topics:
+  - id: ai_agent
+    name: "AI & 智能体"
+    icon: "🤖"
+    top_n: 5
+    include_keywords:
+      - agent
+      - tool use
+      - planning
+      - reasoning
+      - workflow
+      - autonomous
+      - multi-agent
+      - browser
+      - computer use
+      - llm
+      - language model
+      - coding agent
+
+  - id: tech_product
+    name: "科技产品"
+    icon: "💻"
+    top_n: 3
+    include_keywords:
+      - launch
+      - release
+      - update
+      - product
+      - app
+      - tool
+      - startup
+      - developer
+
+  - id: economy
+    name: "经济 & 投资"
+    icon: "💰"
+    top_n: 3
+    include_keywords:
+      - 黄金
+      - gold
+      - RWA
+      - 加密
+      - crypto
+      - 美联储
+      - GDP
+      - 利率
+      - 通胀
+      - 投资
+      - 融资
+      - 股市
+      - 债券
+
+  - id: politics
+    name: "时政要闻"
+    icon: "📰"
+    top_n: 3
+    include_keywords: []  # 时政源默认全部收录，不做关键词过滤
+
+  - id: wuhan
+    name: "武汉本地"
+    icon: "🏙"
+    top_n: 3
+    include_keywords: []  # 本地源默认全部收录
+
+  - id: deep_reading
+    name: "深度阅读"
+    icon: "📖"
+    top_n: 2
+    include_keywords: []  # 深度源质量高，不过滤
+
+  - id: opensource
+    name: "开源 & 开发者工具"
+    icon: "🔧"
+    top_n: 3
+    include_keywords:
+      - open source
+      - github
+      - cli
+      - framework
+      - library
+      - rust
+      - python
+      - typescript
+
+  - id: startup
+    name: "创业 & 商业"
+    icon: "🚀"
+    top_n: 2
+    include_keywords:
+      - 融资
+      - 创业
+      - startup
+      - YC
+      - 商业模式
+      - IPO
+      - 估值
+
+  - id: productivity
+    name: "认知 & 效率"
+    icon: "🧠"
+    top_n: 2
+    include_keywords:
+      - productivity
+      - 效率
+      - 知识管理
+      - workflow
+      - note
+      - obsidian
+      - 思维
+      - mental model
+
+# ============================================================
+# 数据源列表
+# ============================================================
+sources:
+  # ---- AI & 智能体 ----
+  - id: arxiv_cs_ai
+    type: rss
+    topic: ai_agent
+    enabled: true
+    priority: 10
+    url: "https://rss.arxiv.org/rss/cs.AI"
+    tags: [paper, ai, agent]
+
+  - id: arxiv_cs_cl
+    type: rss
+    topic: ai_agent
+    enabled: true
+    priority: 9
+    url: "https://rss.arxiv.org/rss/cs.CL"
+    tags: [paper, llm, nlp]
+
+  - id: hf_blog
+    type: rss
+    topic: ai_agent
+    enabled: true
+    priority: 8
+    url: "https://huggingface.co/blog/feed.xml"
+    tags: [blog, llm]
+
+  - id: simon_willison
+    type: rss
+    topic: ai_agent
+    enabled: true
+    priority: 9
+    url: "https://simonwillison.net/atom/everything/"
+    tags: [blog, llm, agent]
+
+  - id: lilian_weng
+    type: rss
+    topic: ai_agent
+    enabled: true
+    priority: 9
+    url: "https://lilianweng.github.io/index.xml"
+    tags: [blog, research, agent]
+
+  - id: the_batch
+    type: rss
+    topic: ai_agent
+    enabled: true
+    priority: 8
+    url: "https://www.deeplearning.ai/the-batch/feed/"
+    tags: [newsletter, ai]
+
+  - id: latent_space
+    type: rss
+    topic: ai_agent
+    enabled: true
+    priority: 7
+    url: "https://www.latent.space/feed"
+    tags: [podcast, ai, engineering]
+
+  # ---- 科技产品 ----
+  - id: hacker_news
+    type: rss
+    topic: tech_product
+    enabled: true
+    priority: 9
+    url: "https://hnrss.org/best?count=30"
+    tags: [tech, community]
+
+  - id: product_hunt
+    type: rss
+    topic: tech_product
+    enabled: true
+    priority: 7
+    url: "https://www.producthunt.com/feed"
+    tags: [product, startup]
+
+  - id: the_verge
+    type: rss
+    topic: tech_product
+    enabled: true
+    priority: 7
+    url: "https://www.theverge.com/rss/index.xml"
+    tags: [tech, news]
+
+  # ---- 经济 & 投资 ----
+  - id: wallstreetcn
+    type: rss
+    topic: economy
+    enabled: true
+    priority: 9
+    url: "https://wallstreetcn.com/rss"
+    tags: [finance, macro]
+
+  - id: foresight_news
+    type: rss
+    topic: economy
+    enabled: true
+    priority: 8
+    url: "https://foresightnews.pro/feed"
+    tags: [crypto, rwa]
+
+  - id: 36kr_finance
+    type: rss
+    topic: economy
+    enabled: true
+    priority: 7
+    url: "https://36kr.com/feed"
+    tags: [finance, startup]
+
+  # ---- 时政要闻 ----
+  - id: bbc_chinese
+    type: rss
+    topic: politics
+    enabled: true
+    priority: 9
+    url: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"
+    tags: [news, international]
+
+  - id: ft_chinese
+    type: rss
+    topic: politics
+    enabled: true
+    priority: 8
+    url: "https://www.ftchinese.com/rss/feed"
+    tags: [news, analysis]
+
+  # ---- 武汉本地 ----
+  - id: changjiang_daily
+    type: rss
+    topic: wuhan
+    enabled: true
+    priority: 8
+    url: "https://rsshub.app/changjiang"
+    tags: [local, wuhan]
+
+  # ---- 深度阅读 ----
+  - id: stratechery
+    type: rss
+    topic: deep_reading
+    enabled: true
+    priority: 9
+    url: "https://stratechery.com/feed/"
+    tags: [analysis, tech, business]
+
+  - id: sspai
+    type: rss
+    topic: deep_reading
+    enabled: true
+    priority: 8
+    url: "https://sspai.com/feed"
+    tags: [productivity, tools]
+
+  # ---- 开源 & 开发者工具 ----
+  - id: github_trending
+    type: rss
+    topic: opensource
+    enabled: true
+    priority: 8
+    url: "https://rsshub.app/github/trending/weekly"
+    tags: [github, opensource]
+
+  - id: changelog
+    type: rss
+    topic: opensource
+    enabled: true
+    priority: 7
+    url: "https://changelog.com/feed"
+    tags: [opensource, podcast]
+
+  # ---- 创业 & 商业 ----
+  - id: yc_blog
+    type: rss
+    topic: startup
+    enabled: true
+    priority: 7
+    url: "https://www.ycombinator.com/blog/rss/"
+    tags: [startup, vc]
+
+  # ---- 认知 & 效率 ----
+  - id: ness_labs
+    type: rss
+    topic: productivity
+    enabled: true
+    priority: 7
+    url: "https://nesslabs.com/feed"
+    tags: [productivity, mindset]
+
+# ============================================================
+# 全局过滤
+# ============================================================
+filters:
+  exclude_keywords:
+    - "funding round"
+    - podcast
+    - hiring
+    - webinar
+    - sponsored
+    - 广告
+    - 招聘
+  min_title_length: 8
+  dedupe_on:
+    - title
+    - url

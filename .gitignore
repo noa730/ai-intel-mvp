@@ -1,0 +1,30 @@
+# API Keys & Secrets
+.env
+*.key
+
+# Data (too large for git)
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+
+# Output data
+output/vault/
+output/weekly_preview.html
+output/design_philosophy.md
+
+# IDE
+.vscode/
+.idea/

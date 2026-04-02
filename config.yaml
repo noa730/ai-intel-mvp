@@ -1,0 +1,69 @@
+# 全局配置 — v0.3 多主题周刊
+
+# LLM 模型配置
+llm:
+  provider: "deepseek"
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com"
+  fallback_provider: "glm"
+  fallback_model: "glm-4-flash"
+  fallback_base_url: "https://open.bigmodel.cn/api/paas/v4"
+  temperature: 0.3
+  max_tokens: 300
+  batch_size: 5
+  retry_count: 2
+  timeout: 30
+  max_score_items: 50
+  # 综合叙述用更高 token 上限
+  synthesis_max_tokens: 800
+  synthesis_temperature: 0.5
+
+# 用户画像
+profile:
+  name: "AI Intel"
+  focus_topics:
+    - "AI agent"
+    - "LLM"
+    - "经济投资"
+    - "时政"
+    - "武汉本地"
+    - "开源工具"
+    - "创业商业"
+    - "认知效率"
+  output_language: "zh"
+
+# 周刊配置
+weekly:
+  lookback_days: 7
+  total_max_items: 30
+
+# 评分权重
+scoring:
+  weights:
+    relevance: 0.35
+    actionability: 0.25
+    novelty: 0.15
+    credibility: 0.15
+    personal_fit: 0.10
+
+# 内容规则
+rules:
+  prefer_primary_sources: true
+  prefer_official_blogs: true
+  penalize_reposts: true
+  penalize_marketing_language: true
+
+# Obsidian 输出
+obsidian:
+  vault_path: "./output/vault"
+  weekly_digest_dir: "00_Weekly_Digest"
+  topic_dirs:
+    ai_agent: "01_AI_Agent"
+    tech_product: "02_Tech_Product"
+    economy: "03_Economy"
+    politics: "04_Politics"
+    wuhan: "05_Wuhan"
+    deep_reading: "06_Deep_Reading"
+    opensource: "07_OpenSource"
+    startup: "08_Startup"
+    productivity: "09_Productivity"
