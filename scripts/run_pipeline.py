@@ -93,9 +93,17 @@ def main() -> int:
     parser.add_argument("--week", default=None, help="周次: 2026-W14 或 W14")
     parser.add_argument("--from", dest="from_date", default=None, help="起始日期: 2026-03-30")
     parser.add_argument("--to", dest="to_date", default=None, help="结束日期: 2026-04-05")
+    parser.add_argument("--days", type=int, default=None, help="回看天数: 30 (近一个月)")
     parser.add_argument("--step", default=None, choices=["fetch", "score", "digest"],
                         help="只运行某一步")
     args = parser.parse_args()
+
+    # --days 转换为 --from / --to
+    if args.days and not args.from_date:
+        end = dt.date.today()
+        start = end - dt.timedelta(days=args.days - 1)
+        args.from_date = start.isoformat()
+        args.to_date = end.isoformat()
 
     # 构建子命令参数
     extra_args = []

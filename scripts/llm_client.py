@@ -75,19 +75,22 @@ def _parse_json(text: str) -> Dict[str, Any]:
     return json.loads(text)
 
 
-def score_item(item: Dict[str, Any]) -> Dict[str, Any]:
+def score_item(item: Dict[str, Any], topic_context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     对单条资讯进行 LLM 评分。
+    topic_context: {"topic_name": str, "topic_focus": str, "user_about": str}
     流程：DeepSeek 评分 → 失败则 fallback 到 GLM → 都失败返回启发式兜底分。
     """
     cfg = _load_llm_config()
 
+    ctx = topic_context or {}
+    topic_name = ctx.get("topic_name", "AI & 智能体")
     system_prompt = (
-        "你是一个 AI agent / LLM 资讯筛选器。"
+        f"你是一个专业的【{topic_name}】领域资讯筛选器。"
         "请对条目按 0-10 分评分，只输出 JSON，不要输出任何其他文字。"
     )
 
-    user_prompt = _build_score_prompt(item)
+    user_prompt = _build_score_prompt(item, topic_context)
 
     # 构建主力 + 备选客户端
     providers = [
@@ -124,12 +127,27 @@ def score_item(item: Dict[str, Any]) -> Dict[str, Any]:
     return _fallback_score(item)
 
 
-def _build_score_prompt(item: Dict[str, Any]) -> str:
-    """构建评分 prompt"""
+def _build_score_prompt(item: Dict[str, Any], topic_context: Optional[Dict[str, Any]] = None) -> str:
+    """构建评分 prompt，根据板块动态调整评分视角"""
     title = item.get("title", "")
     source = item.get("source", "")
     url = item.get("url", "")
     content = item.get("summary_raw", "")[:500]
+
+    ctx = topic_context or {}
+    topic_name = ctx.get("topic_name", "AI & 智能体")
+    topic_focus = ctx.get("topic_focus", "")
+    user_about = ctx.get("user_about", "")
+
+    # 动态构建用户背景段落
+    user_section = ""
+    if user_about:
+        user_section = f"\n用户背景：{user_about.strip()}"
+
+    # 动态构建板块关注方向
+    focus_section = ""
+    if topic_focus:
+        focus_section = f"\n本板块关注方向：{topic_focus}"
 
     return f"""请对以下条目评分，输出严格 JSON 格式（无其他文字）：
 
@@ -143,29 +161,21 @@ def _build_score_prompt(item: Dict[str, Any]) -> str:
   "reason": "<不超过60字>"
 }}
 
+当前评分板块：【{topic_name}】
+{user_section}{focus_section}
+
 评分维度说明：
-- relevance: 与 AI agent / LLM 的相关性
-- actionability: 对实际工作/研究/产品有没有行动价值
+- relevance: 与【{topic_name}】板块主题的相关性
+- actionability: 对该用户的实际工作和决策有没有行动价值
 - novelty: 是否有新信息（非转述、非旧闻）
 - credibility: 来源可信度
-- personal_fit: 对"关注 agent、LLM、coding agents、workflow automation"的用户匹配度
+- personal_fit: 结合用户背景，该条目对用户的个人价值匹配度
 
 加权公式：total_score = relevance*0.35 + actionability*0.25 + novelty*0.15 + credibility*0.15 + personal_fit*0.10
 
 额外规则：
 - 转述、营销、低信息密度内容，各维度降分
 - reason 用中文，不超过60字
-
-示例输出：
-{{
-  "relevance": 9.0,
-  "actionability": 7.5,
-  "novelty": 8.0,
-  "credibility": 9.0,
-  "personal_fit": 8.5,
-  "total_score": 8.38,
-  "reason": "提出新型多智能体协作框架，对 agent 开发有直接参考价值"
-}}
 
 ---
 待评分条目：

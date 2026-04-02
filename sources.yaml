@@ -12,111 +12,46 @@ topics:
     name: "AI & 智能体"
     icon: "🤖"
     top_n: 5
-    include_keywords:
-      - agent
-      - tool use
-      - planning
-      - reasoning
-      - workflow
-      - autonomous
-      - multi-agent
-      - browser
-      - computer use
-      - llm
-      - language model
-      - coding agent
 
   - id: tech_product
     name: "科技产品"
     icon: "💻"
     top_n: 3
-    include_keywords:
-      - launch
-      - release
-      - update
-      - product
-      - app
-      - tool
-      - startup
-      - developer
 
   - id: economy
     name: "经济 & 投资"
     icon: "💰"
     top_n: 3
-    include_keywords:
-      - 黄金
-      - gold
-      - RWA
-      - 加密
-      - crypto
-      - 美联储
-      - GDP
-      - 利率
-      - 通胀
-      - 投资
-      - 融资
-      - 股市
-      - 债券
 
   - id: politics
     name: "时政要闻"
     icon: "📰"
     top_n: 3
-    include_keywords: []  # 时政源默认全部收录，不做关键词过滤
 
-  - id: wuhan
-    name: "武汉本地"
+  - id: local_life
+    name: "本地生活"
     icon: "🏙"
     top_n: 3
-    include_keywords: []  # 本地源默认全部收录
 
   - id: deep_reading
     name: "深度阅读"
     icon: "📖"
     top_n: 2
-    include_keywords: []  # 深度源质量高，不过滤
 
   - id: opensource
     name: "开源 & 开发者工具"
     icon: "🔧"
     top_n: 3
-    include_keywords:
-      - open source
-      - github
-      - cli
-      - framework
-      - library
-      - rust
-      - python
-      - typescript
 
   - id: startup
     name: "创业 & 商业"
     icon: "🚀"
     top_n: 2
-    include_keywords:
-      - 融资
-      - 创业
-      - startup
-      - YC
-      - 商业模式
-      - IPO
-      - 估值
 
   - id: productivity
     name: "认知 & 效率"
     icon: "🧠"
     top_n: 2
-    include_keywords:
-      - productivity
-      - 效率
-      - 知识管理
-      - workflow
-      - note
-      - obsidian
-      - 思维
-      - mental model
 
 # ============================================================
 # 数据源列表
@@ -249,7 +184,7 @@ sources:
   # ---- 武汉本地 ----
   - id: changjiang_daily
     type: rss
-    topic: wuhan
+    topic: local_life
     enabled: true
     priority: 8
     url: "https://rsshub.app/changjiang"

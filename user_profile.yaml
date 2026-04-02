@@ -1,0 +1,139 @@
+# 用户画像 & 偏好配置
+# 随时可修改，下次生成周刊自动生效
+
+# ============================================================
+# 个人背景（喂给 LLM 做评分参考）
+# ============================================================
+# 所在城市（影响"本地生活"板块的内容和评分视角）
+location: "武汉"
+
+about: |
+  坐标武汉，关注 AI 智能体落地、AI+农业的结合、个人效率工具、宏观经济趋势。
+  职业背景偏数据分析，有 Python/R/SQL 基础。
+  希望获取可操作的信息，而非纯学术理论。
+  正在考虑参考指数型组织2.0的模式进行创业。行业背景是为小型的高端家庭花园定制肥料、种植方案、阳台菜园方案等。
+
+# ============================================================
+# 各板块兴趣方向 & 关键词（定期更新）
+# keywords: 用于预过滤候选条目（空列表 = 不过滤，全部收录）
+# focus: 告诉 LLM 该板块你最关心什么（影响评分视角）
+# ============================================================
+topic_interests:
+  ai_agent:
+    keywords:
+      - agent
+      - tool use
+      - planning
+      - reasoning
+      - workflow
+      - autonomous
+      - multi-agent
+      - browser
+      - computer use
+      - llm
+      - language model
+      - coding agent
+      - MCP
+      - agriculture
+      - 农业
+      - precision farming
+      - smart garden
+    focus: "关注能直接用的 agent 工具和框架、LLM 能力突破，以及 AI 在农业/园艺领域的应用"
+
+  tech_product:
+    keywords:
+      - launch
+      - release
+      - update
+      - product
+      - app
+      - tool
+      - startup
+      - developer
+      - IoT
+      - smart home
+      - 智能家居
+    focus: "关注有实际使用价值的新产品和工具更新，尤其是智能家居/园艺相关硬件"
+
+  economy:
+    keywords:
+      - 黄金
+      - gold
+      - RWA
+      - 加密
+      - crypto
+      - 美联储
+      - GDP
+      - 利率
+      - 通胀
+      - 投资
+      - 融资
+      - 股市
+      - 债券
+      - 关税
+      - 降息
+      - A股
+    focus: "关注对个人资产配置有参考价值的宏观信号和投资趋势"
+
+  politics:
+    keywords: []
+    focus: "关注影响经济和科技行业的重大政策与地缘变化"
+
+  local_life:
+    keywords: []
+    focus: "武汉本地政策、城市建设、交通出行、美食探店等与日常生活相关的动态"
+
+  deep_reading:
+    keywords: []
+    focus: "值得花时间精读的深度分析和独到见解"
+
+  opensource:
+    keywords:
+      - open source
+      - github
+      - cli
+      - framework
+      - library
+      - rust
+      - python
+      - typescript
+    focus: "关注实用的开发者工具、有潜力的新框架和热门开源项目"
+
+  startup:
+    keywords:
+      - 融资
+      - 创业
+      - startup
+      - YC
+      - 商业模式
+      - IPO
+      - 估值
+      - 指数型组织
+      - exponential
+      - solopreneur
+      - 个人创业
+      - D2C
+      - 园艺
+      - garden
+      - 肥料
+      - fertilizer
+    focus: "关注指数型组织模式、AI+农业/园艺创业案例、小型高端消费品牌的商业模式"
+
+  productivity:
+    keywords:
+      - productivity
+      - 效率
+      - 知识管理
+      - workflow
+      - note
+      - obsidian
+      - 思维
+      - mental model
+      - 指数型组织
+      - exponential organizations
+    focus: "关注能提升个人知识管理和工作效率的方法与工具，以及指数型组织方法论"
+
+# ============================================================
+# 默认时间范围
+# ============================================================
+default_lookback_days: 7

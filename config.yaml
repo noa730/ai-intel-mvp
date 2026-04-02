@@ -32,9 +32,8 @@ profile:
     - "认知效率"
   output_language: "zh"
 
-# 周刊配置
+# 周刊配置（lookback_days 已迁移到 user_profile.yaml）
 weekly:
-  lookback_days: 7
   total_max_items: 30
 
 # 评分权重
@@ -62,7 +61,7 @@ obsidian:
     tech_product: "02_Tech_Product"
     economy: "03_Economy"
     politics: "04_Politics"
-    wuhan: "05_Wuhan"
+    local_life: "05_Local_Life"
     deep_reading: "06_Deep_Reading"
     opensource: "07_OpenSource"
     startup: "08_Startup"
